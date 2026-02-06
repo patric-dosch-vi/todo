@@ -1,6 +1,30 @@
 # TODO API
 
-Eine moderne REST API für Todo-Management, gebaut mit FastAPI und PostgreSQL.
+Eine moderne REST API für Todo-Management, gebaut mit FastAPI und PostgreSQL, following **Repository + Service Layer Pattern**.
+
+## ✨ Features
+
+- ✅ **Clean Architecture** - Repository, Service & Router Layer Separation
+- ✅ **PostgreSQL** - Persistent Storage mit SQLAlchemy ORM
+- ✅ **Docker Compose** - PostgreSQL + pgAdmin für lokale Entwicklung
+- ✅ **Type Safety** - Vollständige Type Hints mit Pydantic
+- ✅ **Auto-Documentation** - Swagger UI & ReDoc
+- ✅ **Dependency Injection** - FastAPI's DI System
+- ✅ **Custom Exceptions** - Sauberes Error Handling
+
+## 🏗️ Architektur
+
+```
+🔵 Router Layer    → HTTP Endpoints & Request Validation
+    ↓
+🟢 Service Layer   → Business Logic & Orchestration
+    ↓
+🟡 Repository Layer → Data Access & Database Queries
+    ↓
+💾 PostgreSQL      → Persistent Storage
+```
+
+**Siehe [ARCHITECTURE.md](ARCHITECTURE.md) für Details zur Architektur.**
 
 ## 🚀 Quick Start
 
@@ -100,14 +124,23 @@ docker compose restart postgres
 
 ```
 todo-api/
-├── main.py              # FastAPI App & Endpoints
-├── models.py            # Pydantic Models
-├── requirements.txt     # Python Dependencies
-├── docker-compose.yml   # Docker Services
-├── .env                 # Environment Variables (nicht in Git!)
+├── main.py                      # FastAPI App Entry Point
+├── database.py                  # SQLAlchemy Engine & Sessions
+├── models.py                    # Pydantic & SQLAlchemy Models
+├── exceptions.py                # Custom Exception Classes
+├── routers/
+│   └── todo_router.py          # 🔵 REST Endpoints
+├── services/
+│   └── todo_service.py         # 🟢 Business Logic
+├── repositories/
+│   └── todo_repository.py      # 🟡 Data Access Layer
 ├── db-init/
-│   └── init.sql        # Initiales DB-Schema
-└── README.md
+│   └── init.sql                # Initiales DB-Schema
+├── docker-compose.yml           # Docker Services
+├── .env                         # Environment Variables
+├── requirements.txt             # Python Dependencies
+├── README.md                    # Diese Datei
+└── ARCHITECTURE.md              # Detaillierte Architektur-Dokumentation
 ```
 
 ## 🔧 Konfiguration
@@ -126,20 +159,26 @@ DATABASE_URL=postgresql://todouser:todopassword@localhost:5432/tododb
 | Method | Endpoint | Beschreibung |
 |--------|----------|--------------|
 | GET | `/` | Health Check |
-| GET | `/todos` | Alle Todos abrufen |
+| GET | `/health` | Health Check für Monitoring |
+| GET | `/todos` | Alle Todos abrufen (mit Pagination) |
 | GET | `/todos/{id}` | Einzelnes Todo abrufen |
 | POST | `/todos` | Neues Todo erstellen |
 | PUT | `/todos/{id}` | Todo aktualisieren |
 | DELETE | `/todos/{id}` | Todo löschen |
+| GET | `/todos/stats/count` | Anzahl aller Todos |
 
 ## 🎯 Nächste Schritte
 
-- [ ] SQLAlchemy ORM Integration
-- [ ] Service Layer & Repository Pattern
+- [x] PostgreSQL Integration ✅
+- [x] SQLAlchemy ORM ✅
+- [x] Service Layer & Repository Pattern ✅
+- [x] Docker Compose Setup ✅
 - [ ] Unit Tests mit pytest
+- [ ] Integration Tests
 - [ ] Authentication (JWT)
 - [ ] Docker Multi-stage Build für API
 - [ ] CI/CD Pipeline
+- [ ] Alembic Migrations
 
 ## 🛠️ Entwicklung
 
